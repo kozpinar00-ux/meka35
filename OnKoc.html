@@ -3,232 +3,321 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ÖnKoç</title>
-
+<title>ÖnKoç — meka</title>
 <style>
-body{
-  background:#0f172a;
-  font-family:Arial, sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
-  margin:0;
-  color:white;
-  padding:16px;
-}
-.kutu{
-  background:#020617;
-  width:min(760px, 100%);
-  height:min(80vh, 760px);
-  border-radius:16px;
-  display:flex;
-  flex-direction:column;
-  border:1px solid #1e293b;
-  box-shadow:0 8px 24px rgba(0,0,0,0.35);
-}
-.baslik{
-  padding:16px;
-  text-align:center;
-  border-bottom:1px solid #1e293b;
-  font-weight:bold;
-  font-size:20px;
-}
-.sohbet{
-  flex:1;
-  padding:16px;
-  overflow-y:auto;
-}
-.mesaj{
-  padding:12px 14px;
-  margin-bottom:10px;
-  border-radius:12px;
-  max-width:80%;
-  font-size:16px;
-  line-height:1.4;
-}
-.kullanici{
-  background:#2563eb;
-  margin-left:auto;
-}
-.ai{
-  background:#334155;
-}
-.alt{
-  display:flex;
-  gap:10px;
-  padding:12px;
-  border-top:1px solid #1e293b;
-}
-#giris{
-  flex:1;
-  padding:12px;
-  border-radius:10px;
-  border:1px solid #1e293b;
-  background:#0b1220;
-  color:white;
-  font-size:16px;
-}
-#gonder{
-  background:#2563eb;
-  color:white;
-  border:none;
-  border-radius:10px;
-  padding:12px 16px;
-  cursor:pointer;
-  font-size:16px;
-  font-weight:600;
-}
+  :root {
+    --bg: #0f172a;
+    --panel: #020617;
+    --border: #1e293b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --bot-msg: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    padding: 16px;
+  }
+  .kutu {
+    background: var(--panel);
+    width: min(760px, 100%);
+    height: min(85vh, 780px);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .baslik {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .baslik-sol {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .geri {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .geri:hover { color: white; border-color: #475569; }
+  .surum {
+    font-size: 11px;
+    background: #1e293b;
+    color: var(--muted);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .temizle-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .temizle-btn:hover { color: var(--text); border-color: #475569; }
+  .sohbet {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mesaj {
+    padding: 11px 14px;
+    border-radius: 14px;
+    max-width: 82%;
+    font-size: 15px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  .kullanici {
+    background: var(--accent);
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+  .ai {
+    background: var(--bot-msg);
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+  }
+  .yaziyor {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 14px;
+  }
+  .hizli-butonlar {
+    display: flex;
+    gap: 8px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    border-top: 1px solid var(--border);
+  }
+  .chip {
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--accent); color: white; }
+  .alt {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+  }
+  input#giris {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0b1220;
+    color: white;
+    font-size: 15px;
+    outline: none;
+  }
+  input#giris:focus { border-color: var(--accent); }
+  button#gonder {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  button#gonder:hover { background: var(--accent-hover); }
 </style>
 </head>
-
 <body>
 
 <div class="kutu">
-  <div class="baslik">ÖnKoç 🤖</div>
+  <div class="baslik">
+    <div class="baslik-sol">
+      <a href="index.html" class="geri">← meka</a>
+      ÖnKoç 🤖 <span class="surum">v1.0</span>
+    </div>
+    <button type="button" class="temizle-btn" id="temizle">Temizle</button>
+  </div>
+
   <div id="sohbet" class="sohbet"></div>
+
+  <div class="hizli-butonlar" id="hizliButonlar">
+    <button class="chip" data-text="Odaklanamıyorum">🎯 Odaklanma</button>
+    <button class="chip" data-text="pomodoro">⏱️ 25 dk Pomodoro</button>
+    <button class="chip" data-text="Plan yapamıyorum">📝 Planlama</button>
+    <button class="chip" data-text="Çok stresliyim">🌿 Stres Yönetimi</button>
+    <button class="chip" data-text="Saat kaç?">🕒 Saat</button>
+    <button class="chip" data-text="Bugünün tarihi">📅 Tarih</button>
+  </div>
+
   <div class="alt">
-    <input id="giris" placeholder="Bir şey yaz..." autocomplete="off" />
-    <button id="gonder">Gönder</button>
+    <input id="giris" placeholder="ÖnKoç'a bir şey yaz veya işlem sor (ör: 15*8)..." autocomplete="off" />
+    <button type="button" id="gonder">Gönder</button>
   </div>
 </div>
 
 <script>
-// ================== CEVAPLAR ==================
+const STORAGE_KEY = "meka_onkoc_v1_history";
+let pomodoroTimer = null;
+
 const cevaplar = {
-  "selam": "Nasıl yardımcı olabilirim?",
-  "nasılsın": "İyiyim, sen nasılsın?",
-  "iyiyim": "Buna sevindim 👍",
-  "moralim bozuk": "Üzüldüm, istersen biraz anlat.",
-  "adın ne": "Adım ÖnKoç.",
-  "yapay zeka": "Yapay zekâ, makinelerin öğrenmesini sağlar.",
-  "üzgünüm": "Üzüldüm, yanında olmamı ister misin?",
-  "ismin ne": "İsmim ÖnKoç.",
-  "merhaba": "Nasıl yardımcı olabilirim?",
+  "merhaba": "Merhaba! Ben meka tarafından geliştirilen ÖnKoç. Bugün sana nasıl yardımcı olabilirim?",
+  "selam": "Selam! Odaklanma, planlama, sohbet veya hızlı hesaplama için buradayım.",
+  "nasılsın": "İyiyim, çalışmaya hazırım! Senin günün nasıl geçiyor?",
+  "iyiyim": "Buna sevindim! Güzel ve verimli bir gün dilerim.",
+  "adın ne": "Adım ÖnKoç. meka ekibi tarafından geliştirilen web tabanlı bir asistanım.",
+  "ismin ne": "İsmim ÖnKoç (meka).",
+  "meka": "meka, günlük hayatı kolaylaştıran hafif web projeleri ve yapay zekâ araçları geliştiren ekibimizdir.",
   "teşekkürler": "Rica ederim, her zaman!",
   "sağ ol": "Ne demek, yardımcı olabildiysem ne mutlu!",
-  "günaydın": "Günaydın! Umarım güzel bir gün olur.",
-  "iyi geceler": "İyi geceler! Dinlenmeyi unutma.",
+  "günaydın": "Günaydın! Bugün için küçük ama net bir hedef belirleyerek başlayabilirsin.",
+  "iyi geceler": "İyi geceler! Yarın daha dinç uyanmak için ekranlara biraz ara vermeyi unutma.",
+  "yapay zeka": "Yapay zekâ, verilerden örüntü öğrenerek problem çözme, analiz ve sohbet gibi görevleri yerine getiren sistemlerdir.",
+  "odaklanamıyorum": "Dikkatini dağıtan bildirimleri kapat ve masanda sadece şu anki işini bırak. 25 dakika çalışıp 5 dakika mola verebilirsin. İstersen 'pomodoro' yazarak sayacı başlatabilirim.",
+  "plan yapamıyorum": "Gününü en önemli 3 göreve indirge. İlk sıraya en kritik işi koy, bitirdikçe diğerlerine geç.",
+  "stresliyim": "Kısa bir mola ver: 4 saniye nefes al, 4 saniye tut ve 6 saniyede yavaşça ver. Bunu 3 kez tekrarlamak zihnini sakinleştirir.",
+  "erteliyorum": "5 dakika kuralını dene: Kendine 'Sadece 5 dakika başlayacağım' de. Başladıktan sonra devam etmek çok daha kolaylaşır.",
+  "motivasyon": "Motivasyon beklemek yerine küçük bir rutinle başla. Eylem genellikle motivasyonu beraberinde getirir.",
+  "uyku": "Her gün benzer saatte yatıp kalkmak ve uykudan 45 dakika önce parlak ekranları bırakmak uyku kaliteni belirgin şekilde artırır.",
+  "zaman": "Zamanı yönetmek yerine önceliklerini yönet: 'Bugün mutlaka bitmesi gereken tek şey ne?' sorusunu sor.",
   "istanbul ne zaman fethedildi": "İstanbul, 29 Mayıs 1453 tarihinde II. Mehmet (Fatih Sultan Mehmet) tarafından fethedildi.",
-  "türkiye'nin başkenti neresi": "Türkiye'nin başkenti Ankara'dır.",
-  "derslerime odaklanamıyorum": "Odaklanmak için dikkatini dağıtan şeyleri ortadan kaldır. Küçük hedefler koyarak başla.",
-  "hiçbir şey aklımda kalmıyor": "Bilgiyi kalıcı hale getirmek için aralıklı tekrar yap. Kısa notlar hafızanı güçlendirir.",
-  "çok çabuk sıkılıyorum": "Uzun süre çalışmak yerine kısa ve yoğun seanslar yap. 25 dakika ders, 5 dakika mola gibi.",
-  "telefonu bırakamıyorum": "Telefonu odadan çıkarmak en kolay çözüm. Kendine 'çalışma süresince dokunmayacağım' kuralı koy.",
-  "bu ders çok zor": "Zor geliyorsa temeli kaçırmış olabilirsin. Önce temel konuları tekrar et, sonra zor kısımlara dön.",
-  "sınavdan korkuyorum": "Korku hazırlıksızlıktan gelir. Ne kadar çok pratik yaparsan, sınav o kadar sıradan hale gelir.",
-  "herkes benden iyi": "Başkalarıyla kıyaslamak seni yıpratır. Önemli olan kendi gelişimini görmek.",
-  "hiç motivasyonum yok": "Motivasyon her zaman gelmez. Disiplinle başlarsan motivasyon sonradan gelir.",
-  "ailem beni anlamıyor": "Ailen büyük ihtimalle senin için endişeleniyor. Bunu her zaman doğru ifade edemeyebilirler. Sen çabanı göstermeye devam ettikçe iletişim de zamanla daha iyi hale gelir.",
-  "asosyal miyim": "Asosyal olmak zorunda değilsin. İçe dönük olabilirsin ve bu tamamen normal bir kişilik özelliğidir.",
-  "kimse beni anlamıyor gibi": "Bazen hisler gerçeği tam yansıtmaz. Kendini ifade etmeyi denersen anlaşılma ihtimalin artar.",
-  "geleceğim karanlık gibi": "Henüz yolun başındasın. Küçük adımlar atarak geleceğini şekillendirebilirsin.",
-  "oyun oynamadan duramıyorum": "Kendine zaman sınırı koy. Çalışma sonrası ödül olarak oyun oynamak daha verimli olur.",
-  "uykum hep bozuk": "Uyku saatlerini sabitlemek çok önemlidir. Düzenli uyku zihnini daha güçlü hale getirir.",
-  "dikkatim çok çabuk dağılıyor": "Çalışma ortamını sadeleştir. Masanda sadece gerekli materyaller olsun.",
-  "başarısız olacağım diye korkuyorum": "Denemeden karar vermek seni sınırlar. Deneyim kazandıkça korkuların azalır.",
-  "hiçbir şeye yeteneğim yok": "Henüz keşfetmemiş olabilirsin. Denemeye devam ettikçe güçlü olduğun alanı bulursun.",
-  "hayat anlamsız geliyor": "Bazen hayat anlamsız hissedebilir ve bu düşündüğünden daha yaygındır. Bu his geçici olabilir. Küçük hedefler koyup ilerledikçe anlam duygusu yavaş yavaş geri gelir.",
-  "ben neden böyleyim": "Bu yaşlarda kendini böyle sorgulaman çok normal. Kim olduğunu zamanla, deneyerek ve hata yaparak daha net anlayacaksın.",
-  "çok stresliyim": "Stresi azaltmak için düzenli mola ver. Derin nefes almak bile seni rahatlatır.",
-  "ders çalışmak istemiyorum": "Bazen istek gelmeyebilir. Küçük bir adımla başlarsan alışkanlık zamanla oluşur.",                                                                                                                                                                                                                                                                                                                                 "plan yapamıyorum": "Basit bir günlük planla başla. Önce en önemli işi yaz, sonra küçük adımları ekle.",
- "kim olduğumu bilmiyorum": "Zamanla netleşir. Kendini keşfetmek uzun bir yolculuktur.",
-  "zamanım yetmeyecek": "Önceliklerini belirle. Her gün küçük ilerlemeler büyük fark yaratır.",
-  "konuları karıştırıyorum": "Her konuyu özetleyen kısa notlar hazırla. Tekrar ederken bu notlara bak.",
-  "motivasyonum bir anda kayboluyor": "Motivasyon dalgalanır, ama alışkanlık seni taşır. Küçük rutinler kurmaya odaklan.",
-  "başladığım işi bitiremiyorum": "İşi parçalara böl. Her parçayı bitirdikçe özgüvenin artar.",
-  "arkadaşlarım benden daha hızlı öğreniyor": "Herkesin öğrenme hızı farklı. Sen kendi ilerlemene odaklan.",
-  "çalışırken hayallere dalıyorum": "Hayallerini ödül yap. Önce çalış, sonra hayal kur.",
-  "kendime güvenim yok": "Küçük başarılarını not al. Her adım özgüvenini büyütür.",
-  "çalışmaya nereden başlayacağımı bilmiyorum": "En kolay konudan başla. Başlamak devam etmenin yarısıdır.",
-  "hep erteliyorum": "Şimdi sadece 5 dakika kuralını dene. Başlamak kolaylaşır.",
-  "çalışırken sık sık sosyal medyaya bakıyorum": "Sosyal medyayı ödül haline getir. Çalışma bitince kendine izin ver.",
-  "kendimi yetersiz hissediyorum": "Yetersizlik hissi öğrenmenin parçası. Denedikçe geliştiğini göreceksin.",
-  "başarırsam ne olacak ki": "Küçük kazanımlar bile yeni kapılar açar. Bugünün emeği yarını kolaylaştırır.",
-  "çok hata yapıyorum": "Hatalar öğrenmenin en doğal parçası. Her hata seni doğruya yaklaştırır.",
-  "duygularım çok hızlı değişiyor": "Bu ergenlikte çok normal. Yazmak ve hareket etmek denge sağlar.",
-  "kendimi bazen çok yalnız hissediyorum": "Birine açılmak iyi gelir. Kısa bir sohbet bile yükünü azaltır.",
-  "çok sinirleniyorum": "Derin nefes ve kısa molalar işe yarar. Tepki vermeden önce 10 saniye bekle.",
-  "arkadaşlarım benden uzaklaşıyor gibi": "İlişkiler bu dönemde değişebilir. Yeni bağlar kurmak da normaldir.",
-  "geleceğimden çok korkuyorum": "Belirsizlik doğal. Küçük hedefler koyarak kontrol duygunu artır.",
-  "ödevlerim birikiyor": "Ödevi parçalara böl. 20 dakikalık bloklarla ilerle, bittiğinde kısa ödül ver.",
-  "konuyu anlamadan ezberliyorum": "Kendi cümlelerinle anlatmayı dene. Anlatabiliyorsan gerçekten anlamışsındır.",
-  "soru çözmekten sıkılıyorum": "Hedef koy ve süre tut. Çözdükçe küçük ödüller motivasyon sağlar.",
-  "hangi derse çalışacağımı şaşırıyorum": "Her şeye aynı anda yetişemezsin. En çok zorlandığın dersi sabah saatlerine, en sevdiğin dersi ise yorgun olduğun saatlere koyarak bir denge kur.",
-  "arkadaş ortamına uyum sağlayamıyorum": "Herkesle aynı olmak zorunda değilsin. Kendi ilgi alanlarına odaklandığında, seninle gerçekten kafa dengi olan insanlarla yolun kendiliğinden kesişecektir.",
-"ödev yapamıyorum": "Sıkışmış hissetmen normal. Küçük bir yerden başlarsan devamı daha kolay gelir.",
-"ders çalışamıyorum": "İstek her zaman gelmez ama başladıkça motivasyon oluşur.",
-"okula gitmek istemiyorum": "Bazen okula gitmek istememek normaldir. Bugünü atlatmaya odaklan ve seni zorlayan şeyin ne olduğunu fark etmeye çalış.",
-"ders dinlemekten sıkılıyorum": "Sıkılman normal. Dersi aktif dinlemeye geçersen zaman daha hızlı akar."
+  "türkiye'nin başkenti": "Türkiye'nin başkenti Ankara'dır."
 };
 
-// ================== AÇILIŞ ==================
-window.onload = () => {
-  mesajEkle("Merhaba! Ben ÖnKoç 🤖","ai");
-};
-
-// ================== ELEMENTLER ==================
+const sohbetEl = document.getElementById("sohbet");
 const giris = document.getElementById("giris");
 const buton = document.getElementById("gonder");
+const temizleBtn = document.getElementById("temizle");
 
-buton.addEventListener("click", gonder);
-giris.addEventListener("keyup", e => {
-  if(e.key === "Enter") gonder();
+window.onload = () => {
+  const kayit = localStorage.getItem(STORAGE_KEY);
+  if (kayit) {
+    JSON.parse(kayit).forEach(m => mesajEkleDOM(m.metin, m.tip));
+  } else {
+    mesajEkle("Merhaba! Ben ÖnKoç 🤖\nmeka tarafından geliştirilen kişisel asistanınım. Aşağıdaki hızlı butonları kullanabilir veya doğrudan yazabilirsin.", "ai");
+  }
+};
+
+buton.addEventListener("click", () => gonder());
+giris.addEventListener("keyup", e => { if (e.key === "Enter") gonder(); });
+
+temizleBtn.addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  sohbetEl.innerHTML = "";
+  mesajEkle("Sohbet temizlendi. Yeni bir konuya başlayabiliriz!", "ai");
 });
 
-// ================== FONKSİYONLAR ==================
-function gonder(){
-  const metin = giris.value.trim();
-  if(!metin) return;
+document.getElementById("hizliButonlar").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  gonder(chip.dataset.text);
+});
 
-  mesajEkle(metin,"kullanici");
-  giris.value = "";
+function gonder(ozelMetin) {
+  const metin = (ozelMetin ?? giris.value).trim();
+  if (!metin) return;
+
+  mesajEkle(metin, "kullanici");
+  if (!ozelMetin) giris.value = "";
+
+  const yaziyorEl = document.createElement("div");
+  yaziyorEl.className = "mesaj ai yaziyor";
+  yaziyorEl.textContent = "ÖnKoç yazıyor...";
+  sohbetEl.appendChild(yaziyorEl);
+  sohbetEl.scrollTop = sohbetEl.scrollHeight;
 
   const cevap = cevapUret(metin.toLowerCase());
 
   setTimeout(() => {
-    mesajEkle(cevap,"ai");
-  }, 1000);
+    yaziyorEl.remove();
+    mesajEkle(cevap, "ai");
+  }, 450);
 }
 
-function cevapUret(s){
-  for(const key in cevaplar){
-    if(s.includes(key)) return cevaplar[key];
+function cevapUret(s) {
+  if (s.includes("pomodoro")) {
+    if (pomodoroTimer) clearTimeout(pomodoroTimer);
+    pomodoroTimer = setTimeout(() => {
+      mesajEkle("⏰ Süre doldu! 25 dakikalık odaklanma seansı bitti. Şimdi 5 dakika mola verebilirsin.", "ai");
+    }, 25 * 60 * 1000);
+    return "⏱️ 25 dakikalık Pomodoro sayacı başlatıldı. Süre dolduğunda sana buradan haber vereceğim.";
   }
 
-  if(s.includes("saat")){
-    const d = new Date();
-    return `Şu an saat: ${d.getHours()}:${d.getMinutes()}`;
+  for (const key in cevaplar) {
+    if (s.includes(key)) return cevaplar[key];
   }
 
-  if(s.includes("tarih")){
-    const d = new Date();
-    return `Bugünün tarihi: ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+  if (s.includes("saat")) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    return `Şu an saat: ${hh}:${mm}`;
   }
 
-  if(/^[0-9+\-*/(). %]+$/.test(s)){
-    try{
-      return "Sonuç: " + eval(s);
-    }catch{
-      return "İşlem hatalı.";
+  if (s.includes("tarih")) {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    return `Bugünün tarihi: ${dd}.${mm}.${now.getFullYear()}`;
+  }
+
+  if (/^[0-9+\-*/(). %]+$/.test(s)) {
+    try {
+      const sonuc = Function(`"use strict"; return (${s})`)();
+      return `Sonuç: ${sonuc}`;
+    } catch {
+      return "İşlem hatalı görünüyor, kontrol edip tekrar yazar mısın?";
     }
   }
 
-  return "Bunu biraz daha açar mısın?";
+  return "Bunu biraz daha açar mısın? İstersen odaklanma, planlama, stres yönetimi, saat/tarih veya matematik işlemi sorabilirsin.";
 }
 
-function mesajEkle(metin, tip){
-  const sohbet = document.getElementById("sohbet");
+function mesajEkle(metin, tip) {
+  mesajEkleDOM(metin, tip);
+  const kayit = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  kayit.push({ metin, tip });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(kayit.slice(-60)));
+}
+
+function mesajEkleDOM(metin, tip) {
   const div = document.createElement("div");
   div.className = "mesaj " + tip;
   div.textContent = metin;
-  sohbet.appendChild(div);
-  sohbet.scrollTop = sohbet.scrollHeight;
+  sohbetEl.appendChild(div);
+  sohbetEl.scrollTop = sohbetEl.scrollHeight;
 }
 </script>
 
 </body>
 </html>
-
-
-
