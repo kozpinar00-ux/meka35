@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>meka — Yapay Zeka & Web Araçları</title>
+<title>meka35 — STEM Kulübü Takımı</title>
 <style>
   :root {
     --bg: #0f172a;
     --panel: #020617;
+    --card: #0b1220;
     --border: #1e293b;
     --accent: #2563eb;
     --accent-hover: #1d4ed8;
@@ -31,12 +32,23 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 36px 28px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    padding: 40px 28px;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
     text-align: center;
   }
+  .rozet {
+    display: inline-block;
+    font-size: 12px;
+    color: #93c5fd;
+    background: rgba(37, 99, 235, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
   .logo {
-    font-size: 42px;
+    font-size: 46px;
     font-weight: 800;
     letter-spacing: -1px;
     margin: 0;
@@ -44,10 +56,12 @@
   .alt-baslik {
     color: var(--muted);
     font-size: 16px;
-    margin: 10px 0 28px;
+    line-height: 1.5;
+    margin: 12px auto 30px;
+    max-width: 540px;
   }
   .kart {
-    background: #0b1220;
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 24px;
@@ -60,23 +74,36 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
   }
-  .kart h2 {
-    margin: 0;
-    font-size: 22px;
-  }
+  .kart h2 { margin: 0; font-size: 22px; }
   .etiket {
     font-size: 12px;
     background: #1e293b;
     color: #cbd5e1;
     padding: 4px 10px;
     border-radius: 999px;
+    white-space: nowrap;
   }
   .kart p {
     margin: 0;
     color: var(--muted);
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.55;
+  }
+  .ozellikler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .ozellikler span {
+    font-size: 12px;
+    color: #cbd5e1;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
   }
   .buton {
     display: inline-block;
@@ -84,15 +111,15 @@
     background: var(--accent);
     color: white;
     text-decoration: none;
-    padding: 12px 20px;
+    padding: 13px 20px;
     border-radius: 10px;
     font-weight: 600;
-    margin-top: 6px;
+    margin-top: 8px;
     transition: background 0.15s ease;
   }
   .buton:hover { background: var(--accent-hover); }
   .footer {
-    margin-top: 26px;
+    margin-top: 28px;
     font-size: 13px;
     color: #64748b;
   }
@@ -101,21 +128,32 @@
 <body>
 
 <div class="kapsayici">
-  <h1 class="logo">meka</h1>
-  <p class="alt-baslik">Günlük hayatı ve üretkenliği kolaylaştıran hafif web projeleri.</p>
+  <span class="rozet">v0.1 • STEM Kulübü Takımı</span>
+  <h1 class="logo">meka35</h1>
+  <p class="alt-baslik">
+    Günlük hayatı ve üretkenliği kolaylaştıran hafif, kurulum gerektirmeyen web projeleri geliştiren bir STEM kulübü takımı.
+  </p>
 
   <div class="kart">
     <div class="kart-ust">
       <h2>ÖnKoç 🤖</h2>
-      <span class="etiket">v1.0 • Aktif</span>
+      <span class="etiket">v0.1 • Aktif</span>
     </div>
     <p>
-      meka tarafından geliştirilen, kurulum gerektirmeyen ve tamamen tarayıcında çalışan kişisel asistan. Odaklanma, planlama, Pomodoro sayacı, stres yönetimi ve hızlı hesaplama araçlarını tek ekranda sunar.
+      Tamamen tarayıcında çalışan kişisel web asistanı. Kelime puanlamalı Türkçe anlama motoru, öğretilebilir hafıza, not/görev sistemi, Pomodoro sayacı, birim çevirici ve geniş bilgi bankası tek ekranda.
     </p>
+    <div class="ozellikler">
+      <span>🧠 Puanlamalı Motor</span>
+      <span>📚 Geniş Bilgi Bankası</span>
+      <span>📝 Not & Hafıza</span>
+      <span>⏱️ Pomodoro</span>
+      <span>🔄 Birim Çevirici</span>
+      <span>🌗 Koyu / Açık Tema</span>
+    </div>
     <a class="buton" href="OnKoc.html">ÖnKoç'u Başlat →</a>
   </div>
 
-  <div class="footer">© 2026 meka — Tüm hakları saklıdır.</div>
+  <div class="footer">© 2026 meka35</div>
 </div>
 
 </body>
