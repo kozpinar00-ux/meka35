@@ -6,13 +6,15 @@
 
 ## Ürünler
 
-### 🤖 [ÖnKoç](OnKoc.html) (`v1.0`)
+### 🤖 [ÖnKoç](OnKoc.html) (`v0.1`)
 **meka35** tarafından geliştirilen, tamamen tarayıcıda çalışan kişisel web asistanı.
 
-* **Genel Rehberlik:** Odaklanma, zaman planlama, stres yönetimi ve günlük motivasyon desteği.
-* **Hızlı Araçlar:** Dahili 25 dakikalık Pomodoro sayacı (`pomodoro`), güncel saat/tarih ve matematiksel işlem hesaplama.
-* **Hızlı Yanıt Butonları:** Sık kullanılan konulara tek tıkla erişim.
-* **Yerel Sohbet Geçmişi:** Konuşmalar `localStorage` ile cihazda saklanır; istendiğinde tek tıkla temizlenebilir.
+* **Kelime Puanlamalı Anlama Motoru:** Türkçe karakter farklılıklarını (`ı/i`, `ş/s`, `ğ/g` vb.) normalize eder ve kelimeleri puanlayarak en yakın niyeti bulur.
+* **Öğretilebilir Hafıza:** `öğren: soru = cevap` komutuyla yeni bilgiler eklenebilir (`hafıza` ve `hafıza sil`).
+* **Not & Görev Sistemi:** `not: ...` ile hızlı not kaydetme, `notlar` ile listeleme ve `not sil` ile temizleme.
+* **Üretkenlik & Hızlı Araçlar:** 25 dakikalık Pomodoro sayacı (`pomodoro` / `pomodoro iptal`), birim çevirici (`C↔F`, `km↔mil`, `m↔cm`, `kg↔lb`), matematik hesap makinesi, şifre üretici, zar atma ve yazı-tura.
+* **Geniş Bilgi Bankası:** Bilim, teknoloji, tarih, coğrafya, odaklanma ve stres yönetimi içerikleri.
+* **Koyu / Açık Tema & Yerel Kayıt:** Tüm veriler `localStorage` ile yalnızca cihazda saklanır.
 
 ---
 
@@ -28,5 +30,5 @@ Projeyi çalıştırmak için herhangi bir sunucu veya kurulum gerekmez:
 
 ```text
 ├── index.html   # meka35 tanıtım ve yönlendirme sayfası
-├── OnKoc.html   # ÖnKoç v1.0 yapay zekâ asistanı
+├── OnKoc.html   # ÖnKoç v0.1 web asistanı
 └── README.md    # Proje dokümantasyonu
