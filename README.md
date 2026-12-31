@@ -6,21 +6,20 @@
 
 ## Ürünler
 
-### 🤖 [ÖnKoç](OnKoc.html) (`v0.1`)
+### 🤖 [ÖnKoç](OnKoc.html) (`v0.2`)
 **meka35** tarafından geliştirilen, tamamen tarayıcıda çalışan kişisel web asistanı.
 
-* **Kelime Puanlamalı Anlama Motoru:** Türkçe karakter farklılıklarını (`ı/i`, `ş/s`, `ğ/g` vb.) normalize eder ve kelimeleri puanlayarak en yakın niyeti bulur.
-* **Öğretilebilir Hafıza:** `öğren: soru = cevap` komutuyla yeni bilgiler eklenebilir (`hafıza` ve `hafıza sil`).
-* **Not & Görev Sistemi:** `not: ...` ile hızlı not kaydetme, `notlar` ile listeleme ve `not sil` ile temizleme.
-* **Üretkenlik & Hızlı Araçlar:** 25 dakikalık Pomodoro sayacı (`pomodoro` / `pomodoro iptal`), birim çevirici (`C↔F`, `km↔mil`, `m↔cm`, `kg↔lb`), matematik hesap makinesi, şifre üretici, zar atma ve yazı-tura.
-* **Geniş Bilgi Bankası:** Bilim, teknoloji, tarih, coğrafya, odaklanma ve stres yönetimi içerikleri.
-* **Koyu / Açık Tema & Yerel Kayıt:** Tüm veriler `localStorage` ile yalnızca cihazda saklanır.
+* **Kelime Sınırlı Türkçe Anlama Motoru:** `ı/i`, `ş/s`, `ğ/g` farklarını ve Türkçe büyük/küçük harf dönüşümünü doğru işler; kısa kelimelerin yanlış eşleşmesini engeller.
+* **Canlı Pomodoro Sayacı:** `pomodoro` (25 dk) veya `pomodoro 15` komutuyla üst çubukta canlı geri sayım, duraklatma, devam ve iptal desteği.
+* **Öğretilebilir Hafıza & Tekil Not Yönetimi:** `öğren: soru = cevap`, `hafıza`, `not: ...`, `notlar`, `not sil 2` ve `not sil`.
+* **Güvenli Araçlar:** `eval`/`Function` kullanmayan matematik ayrıştırıcısı, genişletilmiş birim çevirici (`C↔F`, `C↔K`, `km↔mil`, `km↔m`, `m↔cm`, `kg↔lb`, `kg↔g`, `lt↔ml`), `crypto.getRandomValues` tabanlı şifre üretici, zar atma ve yazı-tura.
+* **Kullanışlı Arayüz:** AI mesajlarında **Kopyala** ve **Sesli Oku**, koyu/açık tema, `try/catch` korumalı `localStorage` kaydı ve sohbeti `.txt` olarak indirme.
 
 ---
 
 ## Kullanım
 
-Projeyi çalıştırmak için herhangi bir sunucu veya kurulum gerekmez:
+Herhangi bir sunucu veya kurulum gerekmez:
 1. Depoyu indir veya GitHub Pages üzerinden aç.
 2. `index.html` dosyasını tarayıcında açarak **meka35** ana sayfasından **ÖnKoç**'u başlat.
 
@@ -30,5 +29,9 @@ Projeyi çalıştırmak için herhangi bir sunucu veya kurulum gerekmez:
 
 ```text
 ├── index.html   # meka35 tanıtım ve yönlendirme sayfası
-├── OnKoc.html   # ÖnKoç v0.1 web asistanı
+├── OnKoc.html   # ÖnKoç v0.2 arayüz iskeleti
+├── onkoc.css    # Stil ve koyu/açık tema tanımları
+├── intents.js   # Niyet veritabanı ve birim dönüşüm tablosu
+├── app.js       # Güvenli depolama, motor ve araç mantığı
+├── PROGRESS.md  # Kısa proje hafızası
 └── README.md    # Proje dokümantasyonu
