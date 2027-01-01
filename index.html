@@ -7,17 +7,23 @@
 <style>
   :root {
     --bg: #0f172a;
+    --bg-glow: rgba(37, 99, 235, 0.14);
     --panel: #020617;
     --card: #0b1220;
     --border: #1e293b;
     --accent: #2563eb;
     --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.14);
     --text: #f8fafc;
     --muted: #94a3b8;
+    --ok: #22c55e;
   }
   * { box-sizing: border-box; }
   body {
-    background: var(--bg);
+    background:
+      radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 42%),
+      radial-gradient(circle at 82% 88%, rgba(34, 197, 94, 0.08), transparent 40%),
+      var(--bg);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     color: var(--text);
     margin: 0;
@@ -28,74 +34,109 @@
     padding: 20px;
   }
   .container {
-    width: min(760px, 100%);
+    width: min(860px, 100%);
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 40px 28px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    border-radius: 22px;
+    padding: 40px 30px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+  }
+  .hero {
     text-align: center;
+    margin-bottom: 28px;
   }
   .badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12px;
     color: #93c5fd;
-    background: rgba(37, 99, 235, 0.15);
+    background: var(--accent-soft);
     border: 1px solid rgba(37, 99, 235, 0.35);
-    padding: 4px 12px;
+    padding: 5px 13px;
     border-radius: 999px;
     margin-bottom: 14px;
     font-weight: 600;
   }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
   .logo {
-    font-size: 46px;
+    font-size: clamp(38px, 7vw, 52px);
     font-weight: 800;
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
     margin: 0;
   }
   .subtitle {
     color: var(--muted);
     font-size: 16px;
-    line-height: 1.5;
-    margin: 12px auto 30px;
-    max-width: 540px;
+    line-height: 1.55;
+    margin: 12px auto 0;
+    max-width: 580px;
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 24px;
-    text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
   }
-  .card h2 { margin: 0; font-size: 22px; }
+  .card h2 {
+    margin: 0;
+    font-size: 24px;
+  }
   .tag {
     font-size: 12px;
     background: #1e293b;
     color: #cbd5e1;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
     white-space: nowrap;
+    font-weight: 600;
   }
   .card p {
     margin: 0;
     color: var(--muted);
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.6;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat strong {
+    display: block;
+    font-size: 18px;
+    color: #e2e8f0;
+  }
+  .stat span {
+    font-size: 11.5px;
+    color: var(--muted);
   }
   .features {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 2px;
   }
   .features span {
     font-size: 12px;
@@ -105,21 +146,45 @@
     padding: 5px 10px;
     border-radius: 8px;
   }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .arch-box {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .arch-box strong {
+    display: block;
+    font-size: 13px;
+    color: #93c5fd;
+    margin-bottom: 4px;
+  }
+  .arch-box span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
   .btn {
     display: inline-block;
     text-align: center;
     background: var(--accent);
     color: #ffffff;
     text-decoration: none;
-    padding: 13px 20px;
+    padding: 13px 22px;
     border-radius: 10px;
-    font-weight: 600;
-    margin-top: 8px;
-    transition: background 0.15s ease;
+    font-weight: 700;
+    transition: background 0.15s ease, transform 0.1s ease;
   }
   .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: scale(0.99); }
   .footer {
-    margin-top: 28px;
+    margin-top: 24px;
+    text-align: center;
     font-size: 13px;
     color: #64748b;
   }
@@ -128,32 +193,57 @@
 <body>
 
 <div class="container">
-  <span class="badge">v0.2 • STEM Kulübü Takımı</span>
-  <h1 class="logo">meka35</h1>
-  <p class="subtitle">
-    Günlük hayatı ve üretkenliği kolaylaştıran hafif, kurulum gerektirmeyen web projeleri geliştiren bir STEM kulübü takımı.
-  </p>
+  <div class="hero">
+    <span class="badge"><span class="dot"></span> v0.3 • STEM Kulübü Takımı</span>
+    <h1 class="logo">meka35</h1>
+    <p class="subtitle">
+      Günlük hayatı ve üretkenliği kolaylaştıran hafif, sunucusuz ve tamamen tarayıcıda çalışan açık kaynak web araçları geliştiriyoruz.
+    </p>
+  </div>
 
   <div class="card">
     <div class="card-header">
       <h2>ÖnKoç 🤖</h2>
-      <span class="tag">v0.2 • Aktif</span>
+      <span class="tag">v0.3 • Adam + MLP Sinir Ağı</span>
     </div>
     <p>
-      Tamamen tarayıcında çalışan kişisel web asistanı. Kelime sınırını gözeten Türkçe anlama motoru, öğretilebilir hafıza, canlı Pomodoro sayacı, sesli okuma, birim çevirici ve sohbet dışa aktarma tek ekranda.
+      Sıfır dış kütüphane ve sıfır sunucuyla, saf JavaScript üzerinde çalışan kişisel web asistanı. Canlı eğitilen yapay sinir ağı, nöron aktivasyon haritası, Train/Validation doğrulama grafiği, bilimsel hesap ayrıştırıcısı, 8 kategorili birim çevirici ve otomatik öz-test modülü tek çalışma alanında.
     </p>
-    <div class="features">
-      <span>🧠 Puanlamalı Motor</span>
-      <span>⏱️ Canlı Pomodoro</span>
-      <span>🔊 Sesli Oku & Kopyala</span>
-      <span>📝 Tekil Not Yönetimi</span>
-      <span>💾 .txt Dışa Aktar</span>
-      <span>🌗 Koyu / Açık Tema</span>
+    <div class="stats-row">
+      <div class="stat"><strong>Adam / SGD</strong><span>Canlı Optimizer</span></div>
+      <div class="stat"><strong>35+ Niyet</strong><span>Türkçe Eğitim Seti</span></div>
+      <div class="stat"><strong>8 Kategori</strong><span>Birim Çevirici</span></div>
+      <div class="stat"><strong>%100 Yerel</strong><span>Gizlilik Odaklı</span></div>
     </div>
-    <a class="btn" href="OnKoc.html">ÖnKoç'u Başlat →</a>
+    <div class="features">
+      <span>🧠 Canlı Nöron Haritası</span>
+      <span>📈 Train / Val Loss Grafiği</span>
+      <span>🔄 Düzelt &amp; Yeniden Eğit</span>
+      <span>🧮 Bilimsel Hesap Motoru</span>
+      <span>⏱️ Pomodoro Döngüsü</span>
+      <span>✅ Öncelikli Görevler</span>
+      <span>🧪 Öz-Test Diagnostik</span>
+      <span>💾 JSON Yedekleme</span>
+    </div>
+    <a class="btn" href="OnKoc.html">ÖnKoç v0.3'ü Başlat →</a>
   </div>
 
-  <div class="footer">© 2026 meka35</div>
+  <div class="arch-grid">
+    <div class="arch-box">
+      <strong>neuralNet.js</strong>
+      <span>TF-IDF + Türkçe kök kırpma, Dropout, Adam &amp; Momentum, Stratified Val Split ve canlı aktivasyon matrisi.</span>
+    </div>
+    <div class="arch-box">
+      <strong>tools.js</strong>
+      <span>Güvenli recursive-descent matematik ayrıştırıcı, entropi ölçerli şifre üretici, 2d6/d20 zar ve self-test paketi.</span>
+    </div>
+    <div class="arch-box">
+      <strong>app.js</strong>
+      <span>5 sekmeli Beyin paneli, sohbet içi arama, slash komut tamamlama, TTS sesli okuma ve yedekleme kontrolcüsü.</span>
+    </div>
+  </div>
+
+  <div class="footer">© 2027 meka35 • Sunucusuz, reklamsız, tamamen cihazında.</div>
 </div>
 
 </body>
