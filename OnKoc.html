@@ -3,64 +3,350 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ÖnKoç v0.2 — meka35</title>
+<title>ÖnKoç v0.3 — meka35</title>
 <link rel="stylesheet" href="onkoc.css" />
 </head>
 <body>
 
-<div class="app-box">
-  <header class="header">
-    <div class="header-left">
-      <a href="index.html" class="nav-btn">← meka35</a>
-      <span class="brand-title">ÖnKoç 🤖</span>
-      <span class="version-pill">v0.2</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="nav-btn" id="themeBtn" title="Temayı Değiştir">☀️</button>
-      <button type="button" class="nav-btn" id="exportBtn" title="Sohbeti .txt İndir">İndir</button>
-      <button type="button" class="nav-btn" id="clearBtn" title="Sohbeti Temizle">Temizle</button>
-    </div>
-  </header>
+<div class="workspace">
+  <!-- ANA SOHBET PANELİ -->
+  <div class="app-box">
+    <header class="header">
+      <div class="header-left">
+        <a href="index.html" class="nav-btn">← meka35</a>
+        <span class="brand-title">ÖnKoç 🤖</span>
+        <span class="version-pill">v0.3</span>
+        <span id="liveModelPill" class="live-pill" title="Yapay Sinir Ağı Durumu">
+          <i id="liveModelDot"></i>
+          <span id="liveModelText">Hazırlanıyor</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <button type="button" class="nav-btn" id="searchToggleBtn" title="Sohbette Ara (Ctrl+K)">🔍</button>
+        <button type="button" class="nav-btn accent-outline" id="brainBtn" title="Beyin &amp; Araç Paneli">🧠 Beyin</button>
+        <button type="button" class="nav-btn" id="themeBtn" title="Temayı Değiştir">☀️</button>
+        <button type="button" class="nav-btn" id="exportBtn" title="Sohbeti .txt İndir">İndir</button>
+        <button type="button" class="nav-btn" id="clearBtn" title="Sohbeti Temizle">Temizle</button>
+      </div>
+    </header>
 
-  <!-- Canlı Pomodoro geri sayım çubuğu -->
-  <div id="pomodoroBar" class="pomodoro-bar hidden" role="status" aria-live="polite">
-    <div class="pomodoro-info">
-      <span>⏱️ Pomodoro</span>
-      <strong id="pomodoroTime">25:00</strong>
+    <!-- Açılır Sohbet İçi Arama Çubuğu -->
+    <div id="searchBar" class="search-bar hidden">
+      <input id="searchInput" type="search" placeholder="Sohbet geçmişinde ara..." autocomplete="off" />
+      <span id="searchCount" class="search-count">0 sonuç</span>
+      <button type="button" class="mini-btn" id="searchCloseBtn">Kapat</button>
     </div>
-    <div class="pomodoro-controls">
-      <button type="button" class="mini-btn" id="pomodoroPauseBtn">Duraklat</button>
-      <button type="button" class="mini-btn danger" id="pomodoroStopBtn">İptal</button>
+
+    <!-- Canlı Pomodoro Döngü Çubuğu -->
+    <div id="pomodoroBar" class="pomodoro-bar hidden" role="status" aria-live="polite">
+      <div class="pomodoro-main">
+        <div class="pomodoro-info">
+          <span id="pomodoroModeTag" class="mode-tag">Odak</span>
+          <strong id="pomodoroTime">25:00</strong>
+          <span id="pomodoroCycleText" class="cycle-text">Tur 1</span>
+        </div>
+        <div class="pomodoro-controls">
+          <button type="button" class="mini-btn" id="pomodoroPauseBtn">Duraklat</button>
+          <button type="button" class="mini-btn" id="pomodoroSkipBtn">Atla</button>
+          <button type="button" class="mini-btn danger" id="pomodoroStopBtn">İptal</button>
+        </div>
+      </div>
+      <div class="pomodoro-track">
+        <div id="pomodoroProgressFill" class="pomodoro-fill"></div>
+      </div>
+    </div>
+
+    <main id="chatContainer" class="chat-container" aria-live="polite"></main>
+
+    <div class="quick-actions" id="quickActions">
+      <button type="button" class="chip" data-text="/yardım">❓ Komutlar</button>
+      <button type="button" class="chip" data-text="yapay sinir ağı nasıl çalışır">🧠 Sinir Ağı</button>
+      <button type="button" class="chip" data-text="pomodoro">⏱️ Pomodoro</button>
+      <button type="button" class="chip" data-text="notlar">📝 Notlar</button>
+      <button type="button" class="chip" data-text="odaklanamıyorum">🎯 Odaklanma</button>
+      <button type="button" class="chip" data-text="çok stresliyim">🌿 Stres</button>
+      <button type="button" class="chip" data-text="sqrt(144) + 2^5">🧮 Hesap</button>
+      <button type="button" class="chip" data-text="2 gb to mb">🔄 Çevir</button>
+      <button type="button" class="chip" data-text="2d6">🎲 2d6</button>
+      <button type="button" class="chip" data-text="şifre üret 16">🔐 Şifre</button>
+      <button type="button" class="chip" data-text="espri yap">😄 Espri</button>
+    </div>
+
+    <!-- Slash Komut Otomatik Tamamlama -->
+    <div id="slashMenu" class="slash-menu hidden" role="listbox"></div>
+
+    <div class="input-bar">
+      <input
+        id="userInput"
+        placeholder="Yaz veya '/' ile komut aç (ör: stresluyim, sqrt(81)+2^4, 100 km/h to mph, öğren: soru = cevap)"
+        autocomplete="off"
+      />
+      <button type="button" id="sendBtn">Gönder</button>
+    </div>
+    <div class="input-hint">
+      <span><code>↑/↓</code> geçmiş</span>
+      <span><code>/</code> komutlar</span>
+      <span><code>Ctrl+K</code> ara</span>
+      <span id="charCountHint">0 kr</span>
     </div>
   </div>
 
-  <main id="chatContainer" class="chat-container"></main>
+  <!-- 5 SEKMELİ BEYİN & KONTROL PANELİ -->
+  <aside id="brainDrawer" class="drawer hidden" aria-label="ÖnKoç Beyin ve Kontrol Paneli">
+    <div class="drawer-header">
+      <strong>🧠 Beyin &amp; Kontrol Paneli</strong>
+      <button type="button" class="mini-btn" id="closeDrawerBtn">Kapat</button>
+    </div>
 
-  <div class="quick-actions" id="quickActions">
-    <button type="button" class="chip" data-text="yardım">❓ Komutlar</button>
-    <button type="button" class="chip" data-text="pomodoro">⏱️ Pomodoro</button>
-    <button type="button" class="chip" data-text="notlar">📝 Notlarım</button>
-    <button type="button" class="chip" data-text="hafıza">🧠 Hafızam</button>
-    <button type="button" class="chip" data-text="Odaklanamıyorum">🎯 Odaklanma</button>
-    <button type="button" class="chip" data-text="Çok stresliyim">🌿 Stres</button>
-    <button type="button" class="chip" data-text="zar at">🎲 Zar At</button>
-    <button type="button" class="chip" data-text="yazı tura">🪙 Yazı Tura</button>
-    <button type="button" class="chip" data-text="şifre üret">🔐 Şifre</button>
-    <button type="button" class="chip" data-text="25 C to F">🌡️ Çevir</button>
-  </div>
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="network">Ağ</button>
+      <button type="button" class="tab-btn" data-tab="train">Veri</button>
+      <button type="button" class="tab-btn" data-tab="notes">Görev</button>
+      <button type="button" class="tab-btn" data-tab="tools">Araç</button>
+      <button type="button" class="tab-btn" data-tab="backup">Yedek</button>
+    </div>
 
-  <div class="input-bar">
-    <input
-      id="userInput"
-      placeholder="Yaz: merhaba, 24*7, 10 km to mil, not: ..., öğren: soru = cevap"
-      autocomplete="off"
-    />
-    <button type="button" id="sendBtn">Gönder</button>
-  </div>
+    <!-- SEKME 1: SİNİR AĞI -->
+    <div class="tab-panel" id="tab-network">
+      <div class="status-row">
+        <span>Model Durumu:</span>
+        <span id="nnStatusBadge" class="status-badge">Hazırlanıyor...</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><strong id="nnEpochVal">0</strong><span>Epoch</span></div>
+        <div class="stat-card"><strong id="nnParamsVal">0</strong><span>Parametre</span></div>
+        <div class="stat-card"><strong id="nnTrainAccVal">%0</strong><span>Train Doğruluk</span></div>
+        <div class="stat-card"><strong id="nnValAccVal">%0</strong><span>Val Doğruluk</span></div>
+        <div class="stat-card"><strong id="nnLossVal">-</strong><span>Train Loss</span></div>
+        <div class="stat-card"><strong id="nnValLossVal">-</strong><span>Val Loss</span></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="nnProgressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title-row">
+          <span class="section-title">Canlı Eğitim Grafiği</span>
+          <span class="chart-legend">
+            <i class="lg-train"></i>Train
+            <i class="lg-val"></i>Val
+          </span>
+        </div>
+        <canvas id="lossCanvas" class="viz-canvas" height="126"></canvas>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">Canlı Nöron Aktivasyon Ağı</div>
+        <canvas id="networkCanvas" class="viz-canvas" height="145"></canvas>
+        <div id="lastPredictInput" class="muted-small">Son mesaj gönderildiğinde aktif nöronlar burada parlar.</div>
+        <div id="topProbsList" class="probs-list"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">Hiperparametreler</div>
+
+        <div class="two-col">
+          <label class="field-label">
+            Optimizer
+            <select id="optimizerSelect" class="drawer-input">
+              <option value="adam">Adam (Önerilen)</option>
+              <option value="momentum">SGD + Momentum</option>
+            </select>
+          </label>
+          <label class="field-label">
+            Gizli Nöron
+            <select id="hiddenSizeSelect" class="drawer-input">
+              <option value="16">16 nöron</option>
+              <option value="24" selected>24 nöron</option>
+              <option value="32">32 nöron</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="slider-label">
+          <span>Epoch: <strong id="epochLabel">55</strong></span>
+          <input type="range" id="epochSlider" min="15" max="120" step="5" value="55" />
+        </label>
+        <label class="slider-label">
+          <span>Öğrenme Oranı: <strong id="lrLabel">0.03</strong></span>
+          <input type="range" id="lrSlider" min="0.005" max="0.20" step="0.005" value="0.03" />
+        </label>
+        <label class="slider-label">
+          <span>Dropout: <strong id="dropoutLabel">%15</strong></span>
+          <input type="range" id="dropoutSlider" min="0" max="40" step="5" value="15" />
+        </label>
+        <label class="slider-label">
+          <span>Güven Eşiği: <strong id="threshLabel">%40</strong></span>
+          <input type="range" id="threshSlider" min="25" max="80" step="1" value="40" />
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="primary-btn flex-1" id="retrainBtn">Ağı Yeniden Eğit</button>
+          <button type="button" class="mini-btn" id="resetConfigBtn">Varsayılan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKME 2: EĞİTİM VERİSİ & HAFIZA -->
+    <div class="tab-panel hidden" id="tab-train">
+      <div class="section-block no-top">
+        <div class="section-title">Sinir Ağına Örnek Cümle Ekle</div>
+        <p class="muted-small">Eklediğin örnekler eğitim kümesine doğrudan girer ve ağ anında yeniden eğitilir.</p>
+        <select id="sampleIntentSelect" class="drawer-input"></select>
+        <input id="sampleTextInput" class="drawer-input" type="text" placeholder="Örnek: kafam kazan gibi oldu" maxlength="140" />
+        <button type="button" class="primary-btn full" id="addSampleBtn">Örnek Ekle &amp; Eğit</button>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title-row">
+          <span class="section-title">Kullanıcı Örnekleri (<span id="customSamplesCount">0</span>)</span>
+          <button type="button" class="mini-btn danger" id="resetSamplesBtn">Sıfırla</button>
+        </div>
+        <div id="customSamplesList" class="item-list"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title-row">
+          <span class="section-title">Özel Hafıza (<span id="memoryCount">0</span>)</span>
+          <button type="button" class="mini-btn danger" id="clearMemoryBtn">Temizle</button>
+        </div>
+        <div class="note-add-row">
+          <input id="memKeyInput" class="drawer-input" type="text" placeholder="Soru anahtarı" maxlength="60" />
+          <input id="memValInput" class="drawer-input" type="text" placeholder="Cevap" maxlength="140" />
+        </div>
+        <button type="button" class="mini-btn full" id="addMemoryBtn">Hafızaya Kaydet</button>
+        <div id="memoryList" class="item-list"></div>
+      </div>
+    </div>
+
+    <!-- SEKME 3: GÖREVLER & NOTLAR -->
+    <div class="tab-panel hidden" id="tab-notes">
+      <div class="section-block no-top">
+        <div class="stat-grid compact-grid">
+          <div class="stat-card"><strong id="pomoTotalDone">0</strong><span>Tamamlanan Odak</span></div>
+          <div class="stat-card"><strong id="notesDoneCount">0/0</strong><span>Biten Görev</span></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">Hızlı Görev / Not Ekle</div>
+        <input id="drawerNoteInput" class="drawer-input" type="text" placeholder="Örn: API dökümanını oku" maxlength="160" />
+        <div class="btn-row">
+          <select id="notePrioritySelect" class="drawer-input">
+            <option value="high">🔴 Yüksek</option>
+            <option value="medium" selected>🟡 Orta</option>
+            <option value="low">🟢 Düşük</option>
+          </select>
+          <button type="button" class="primary-btn compact" id="drawerAddNoteBtn">Ekle</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title-row">
+          <span class="section-title">Filtre</span>
+          <div class="mini-btn-group">
+            <button type="button" class="mini-btn filter-btn active" data-filter="all">Tümü</button>
+            <button type="button" class="mini-btn filter-btn" data-filter="open">Açık</button>
+            <button type="button" class="mini-btn filter-btn" data-filter="done">Biten</button>
+          </div>
+        </div>
+        <div id="drawerNotesList" class="item-list tall"></div>
+        <div class="btn-row">
+          <button type="button" class="mini-btn flex-1" id="clearDoneNotesBtn">Bitenleri Sil</button>
+          <button type="button" class="mini-btn danger flex-1" id="clearAllNotesBtn">Tümünü Sil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKME 4: HIZLI ARAÇLAR GUI -->
+    <div class="tab-panel hidden" id="tab-tools">
+      <div class="section-block no-top">
+        <div class="section-title">⏱️ Pomodoro Hazır Şablonlar</div>
+        <div class="preset-grid">
+          <button type="button" class="mini-btn pomo-preset" data-work="15" data-break="3">15 / 3 dk</button>
+          <button type="button" class="mini-btn pomo-preset" data-work="25" data-break="5">25 / 5 dk</button>
+          <button type="button" class="mini-btn pomo-preset" data-work="45" data-break="10">45 / 10 dk</button>
+          <button type="button" class="mini-btn pomo-preset" data-work="50" data-break="10">50 / 10 dk</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">🔄 Etkileşimli Birim Çevirici</div>
+        <select id="convCategorySelect" class="drawer-input"></select>
+        <input id="convValueInput" class="drawer-input" type="number" step="any" value="10" />
+        <div class="two-col">
+          <select id="convFromSelect" class="drawer-input"></select>
+          <select id="convToSelect" class="drawer-input"></select>
+        </div>
+        <div id="convResultBox" class="tool-output">Sonuç: -</div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">🔐 Şifre Üretici &amp; Entropi</div>
+        <label class="slider-label">
+          <span>Uzunluk: <strong id="pwLenLabel">16</strong> karakter</span>
+          <input type="range" id="pwLenSlider" min="8" max="32" step="1" value="16" />
+        </label>
+        <div class="check-row">
+          <label><input type="checkbox" id="pwUpper" checked /> A-Z</label>
+          <label><input type="checkbox" id="pwDigits" checked /> 0-9</label>
+          <label><input type="checkbox" id="pwSymbols" checked /> !@#</label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="primary-btn flex-1 compact" id="pwGenBtn">Üret</button>
+          <button type="button" class="mini-btn" id="pwCopyBtn">Kopyala</button>
+        </div>
+        <div id="pwOutputBox" class="tool-output mono">-</div>
+        <div id="pwEntropyText" class="muted-small">Entropi: -</div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">🧮 Hızlı Bilimsel Hesap</div>
+        <div class="note-add-row">
+          <input id="toolMathInput" class="drawer-input" type="text" placeholder="Örn: sqrt(144) + 2^5" />
+          <button type="button" class="primary-btn compact" id="toolMathBtn">=</button>
+        </div>
+        <div id="toolMathOutput" class="tool-output mono">Sonuç: -</div>
+      </div>
+    </div>
+
+    <!-- SEKME 5: YEDEK & DİAGNOSTİK -->
+    <div class="tab-panel hidden" id="tab-backup">
+      <div class="section-block no-top">
+        <div class="section-title">💾 Depolama &amp; Yedekleme</div>
+        <div id="storageStatsBox" class="tool-output">Hesaplanıyor...</div>
+        <div class="btn-row">
+          <button type="button" class="primary-btn flex-1 compact" id="backupBtn">JSON Yedek İndir</button>
+          <label class="mini-btn flex-1 file-label">
+            JSON Geri Yükle
+            <input type="file" id="restoreInput" accept=".json,application/json" hidden />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="mini-btn flex-1" id="exportMdBtn">Sohbeti .md İndir</button>
+          <button type="button" class="mini-btn danger flex-1" id="factoryResetBtn">Tüm Veriyi Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title-row">
+          <span class="section-title">🧪 Otomatik Öz-Test (Self-Test)</span>
+          <button type="button" class="primary-btn compact" id="runTestsBtn">Testleri Çalıştır</button>
+        </div>
+        <p class="muted-small">Matematik ayrıştırıcı, birim çevirici, Türkçe normalize, sinir ağı olasılık toplamı ve araçları canlı test eder (verilerini değiştirmez).</p>
+        <div id="testSummaryText" class="muted-small">Henüz çalıştırılmadı.</div>
+        <div id="testResultsList" class="item-list tall"></div>
+      </div>
+    </div>
+  </aside>
 </div>
 
 <!-- Klasik sıralı yükleme: file:// üzerinde de CORS hatası olmadan çalışır -->
 <script src="intents.js"></script>
+<script src="neuralNet.js"></script>
+<script src="tools.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
